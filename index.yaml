@@ -50576,6 +50576,33 @@ entries:
     version: 0.0.1
   buildbuddy-enterprise-cache-proxy:
   - apiVersion: v1
+    appVersion: 2.328.0
+    created: "2026-12-02T03:16:22.108523258Z"
+    description: BuildBuddy Enterprise Cache Proxy
+    digest: dcf394aa4ecb9ca3d535eb8477709d8a934063f8de5544acba29b38c64bd10e8
+    home: https://buildbuddy.io
+    icon: https://uploads-ssl.webflow.com/5eeba6a68ba54530ffd09006/5eeba8935be5c67625f86a3a_buildbuddy.svg
+    keywords:
+    - buildbuddy
+    - bazel
+    - build
+    - test
+    - remote-cache
+    - cache-proxy
+    - enterprise
+    maintainers:
+    - email: siggi@buildbuddy.io
+      name: siggisim
+    - email: tyler@buildbuddy.io
+      name: tylerwilliams
+    name: buildbuddy-enterprise-cache-proxy
+    sources:
+    - https://github.com/buildbuddy-io/buildbuddy
+    - https://github.com/buildbuddy-io/buildbuddy-helm
+    urls:
+    - https://github.com/buildbuddy-io/buildbuddy-helm/releases/download/buildbuddy-enterprise-cache-proxy-0.0.75/buildbuddy-enterprise-cache-proxy-0.0.75.tgz
+    version: 0.0.75
+  - apiVersion: v1
     appVersion: 2.327.0
     created: "2026-11-25T03:03:44.00668764Z"
     description: BuildBuddy Enterprise Cache Proxy
