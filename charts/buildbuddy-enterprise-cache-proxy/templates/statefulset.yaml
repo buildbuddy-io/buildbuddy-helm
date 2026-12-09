@@ -139,6 +139,19 @@ spec:
               containerPort: {{ .Values.service.internalDistPort }}
             - name: metrics
               containerPort: {{ .Values.service.internalMetricsPort }}
+          {{- /* Apply defaults even when an upgrade reuses values from a chart without startupProbe. */}}
+          {{- $startupProbe := mergeOverwrite (dict "enabled" true "periodSeconds" 10 "failureThreshold" 90) (.Values.startupProbe | default dict) }}
+          {{- if $startupProbe.enabled }}
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+              httpHeaders:
+                - name: server-type
+                  value: cache-proxy
+            periodSeconds: {{ $startupProbe.periodSeconds }}
+            failureThreshold: {{ $startupProbe.failureThreshold }}
+          {{- end }}
           livenessProbe:
             httpGet:
               path: /healthz

@@ -14,6 +14,12 @@ image:
 ## Using multiple replicas with a sqlite3 database or disk storage is not supported.
 replicas: 1
 
+## Allow up to approximately 15 minutes for app startup, including Pebble format upgrades.
+startupProbe:
+  enabled: true
+  periodSeconds: 10
+  failureThreshold: 90
+
 ## Number of seconds after container start before running liveness checks.
 initialDelaySeconds: 10
 

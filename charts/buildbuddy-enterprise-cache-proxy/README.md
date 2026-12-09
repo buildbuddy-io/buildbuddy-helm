@@ -85,6 +85,9 @@ Some common ones:
 | `rbac.create`                          | Create the Role/RoleBinding used for Kubernetes peer discovery           | `true`                                                  |
 | `serviceAccount.create`                | Create the ServiceAccount used by cache-proxy pods                       | `true`                                                  |
 | `podDisruptionBudget.enabled`          | Enable a PodDisruptionBudget                                             | `true`                                                  |
+| `startupProbe.enabled`                 | Gate liveness and readiness probes until the proxy starts              | `true`                                                  |
+| `startupProbe.periodSeconds`           | Time between startup probe attempts                                     | `10`                                                    |
+| `startupProbe.failureThreshold`        | Consecutive startup failures before Kubernetes restarts the container   | `90`                                                    |
 | `persistence.enabled`                  | Back the cache-proxy data volume with a per-replica PVC                  | `false`                                                 |
 | `persistence.size`                     | Size of each cache-proxy PVC                                             | `100Gi`                                                 |
 | `persistence.storageClass`             | StorageClass for the cache-proxy PVCs (cluster default if unset)         | `nil`                                                   |
