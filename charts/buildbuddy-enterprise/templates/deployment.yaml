@@ -147,6 +147,20 @@ spec:
             - name: metrics
               containerPort: {{ .Values.service.internalMetricsPort }}
             {{ end }}
+          {{- /* Apply defaults even when an upgrade reuses values from a chart without startupProbe. */}}
+          {{- $startupProbe := mergeOverwrite (dict "enabled" true "periodSeconds" 10 "failureThreshold" 90) (.Values.startupProbe | default dict) }}
+          {{- if $startupProbe.enabled }}
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+              httpHeaders:
+                - name: server-type
+                  value: buildbuddy-server
+            timeoutSeconds: 5
+            periodSeconds: {{ $startupProbe.periodSeconds }}
+            failureThreshold: {{ $startupProbe.failureThreshold }}
+          {{- end }}
           livenessProbe:
             initialDelaySeconds: {{ .Values.initialDelaySeconds | default 10 }}
             timeoutSeconds: 5

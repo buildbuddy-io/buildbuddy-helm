@@ -161,6 +161,11 @@ extraEnvVars: []
 
 ## Probe configuration
 ## Ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#configure-probes
+startupProbe:
+  enabled: true
+  # Allow up to approximately 15 minutes for Pebble startup and format upgrades.
+  periodSeconds: 10
+  failureThreshold: 90
 extraLivenessProbeConfig: {}
 extraReadinessProbeConfig: {}
 
