@@ -139,6 +139,9 @@ config:
       # Automatically discover peer cache-proxy pods via the Kubernetes API.
       # Requires RBAC (see rbac.create / serviceAccount.create above).
       kubernetes_discovery: true
+      # Cache blobs read from peers on the serving pod. This trades local
+      # disk space for fewer repeat peer reads. Replication is unchanged.
+      read_through_local_cache: true
   auth:
     # The cache proxy delegates JWT verification to the upstream BuildBuddy
     # app via the remote authenticator. It does not need its own signing key

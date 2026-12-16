@@ -79,6 +79,7 @@ Some common ones:
 | `config.auth.reparse_jwts`             | Disable process-local JWT reparsing for remote-authenticated proxies     | `false`                                                 |
 | `config.cache.pebble.min_eviction_age` | Minimum idle time before an entry can be evicted under capacity pressure | `0h`                                                    |
 | `config.cache.distributed_cache.listen_addr` | Distributed-cache address; must match the discovered peer address for local reads | `${MY_IP}:5151` (IPv4) |
+| `config.cache.distributed_cache.read_through_local_cache` | Cache blobs read from peers on the serving pod to reduce repeat peer reads. This can use more local disk space and does not change the replication factor. | `true` |
 | `resources`                            | Pod CPU/memory requests and limits                                       | `4 CPU / 16Gi`                                          |
 | `config`                               | The `config.yaml` contents passed to the cache proxy                     | See [values.yaml](./values.yaml)                        |
 | `ingress.annotations`                  | Extra annotations merged into the cache-proxy gRPC Ingress               | `proxy-body-size: "0"`                                  |
